@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/txt/csci/430/Werd",
+      "program": "/Users/txt/csci/430/Werd/build/Debug/outDebug"
+    }
+  ]
+}

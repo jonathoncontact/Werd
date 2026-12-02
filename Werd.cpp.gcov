@@ -1,0 +1,87 @@
+        -:    0:Source:Werd.cpp
+        -:    0:Graph:Werd.gcno
+        -:    0:Data:Werd.gcda
+        -:    0:Runs:1
+        -:    1:#include "Werd.h"
+        -:    2:#include <string>
+        -:    3:
+        -:    4:using std::string;
+        -:    5:
+        -:    6:/*
+        -:    7:  Creates a game and saves the secret word.
+        -:    8:*/
+function _ZN4WerdC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 7 returned 100% blocks executed 80%
+        7:    9:Werd::Werd(string secret) {
+call    0 returned 7
+        7:   10:  m_secret = secret;
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+        7:   11:}
+call    0 never executed
+        -:   12:
+        -:   13:/*
+        -:   14:  Checks whether the given word matches the secret word. If the word has
+        -:   15:  the same length as the secret word and the guess limit is not reached,
+        -:   16:  this function adds one to the guess count. It returns true for a match
+        -:   17:  and false for a non-match.
+        -:   18:*/
+function _ZN4Werd5guessENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 5 returned 100% blocks executed 55%
+        5:   19:bool Werd::guess(string word) {
+       5*:   20:  if( m_guesses < m_secret.length() && word.length() == m_secret.length() ){
+call    0 returned 5
+branch  1 taken 0 (fallthrough)
+branch  2 taken 5
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+branch  7 taken 0 (fallthrough)
+branch  8 taken 5
+    #####:   21:    m_guesses++;
+        -:   22:  }
+        5:   23:  return word == m_secret;
+call    0 returned 5
+        -:   24:}
+        -:   25:
+        -:   26:/*
+        -:   27:  Counts how many letter positions are different between the given word
+        -:   28:  and the secret word. Comparisons are case-sensitive. If the words have 
+        -:   29:  different lengths, it returns the maximum distance (length of the secret 
+        -:   30:  word). 
+        -:   31:*/
+function _ZN4Werd8distanceENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 2 returned 100% blocks executed 47%
+        2:   32:unsigned int Werd::distance(string guess) {
+        2:   33:  unsigned int dist = 0;
+        2:   34:  if( guess.length() != m_secret.length() ) {
+call    0 returned 2
+call    1 returned 2
+branch  2 taken 2 (fallthrough)
+branch  3 taken 0
+        2:   35:    dist = m_secret.length();
+call    0 returned 2
+        -:   36:  }
+        -:   37:  else {
+    #####:   38:    for( unsigned int i = 0; i < guess.length(); i++ ) {
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+    #####:   39:      if( guess.at(i) != m_secret.at(i) ) {
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   40:        dist++;
+        -:   41:      }
+        -:   42:    }
+        -:   43:  }
+        2:   44:  return dist;
+        -:   45:}
+        -:   46:
+        -:   47:/*
+        -:   48:  Returns the number of guesses counted so far.
+        -:   49:*/
+function _ZN4Werd7guessesEv called 0 returned 0% blocks executed 0%
+    #####:   50:unsigned int Werd::guesses() {
+    #####:   51:  return m_guesses;
+        -:   52:}

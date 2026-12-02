@@ -24,3 +24,5 @@ To run commands within the container interactively, use:
 `docker run -v "$(pwd)":/usr/src -it cpp-container sh`
 
 and then type commands (e.g. `make clean`, `make`, `./WerdTest`, `gcov`, etc.) at the `#` prompt.
+
+gcov -rbc Werd.cpp
